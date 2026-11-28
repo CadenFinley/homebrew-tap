@@ -3,18 +3,18 @@ require "digest"
 class Cjsh < Formula
   desc "POSIX Shell Scripting meets Modern Shell Features"
   homepage "https://github.com/CadenFinley/cjsh"
-  url "https://github.com/CadenFinley/cjsh/archive/refs/tags/v1.5.12.tar.gz"
-  sha256 "887b57896009d18a4fa3a695f5e874b7049b8c07647f0fbda0cd3cb299a8cff0"
+  url "https://github.com/CadenFinley/cjsh/archive/refs/tags/v1.5.13.tar.gz"
+  sha256 "dc0caad58f73d351246d8979e8c7e3d5b1b1bae4000279db916d7695fc3e3914"
   license "MIT"
   head "https://github.com/CadenFinley/cjsh.git", branch: "master"
 
-  STABLE_GIT_HASH = "7daf98f6".freeze
+  STABLE_GIT_HASH = "57b2baef".freeze
 
   PREBUILT_SHA256 = {
-    "macos-arm64" => "9f1d175c2d3cc5bc2fb351e0434b03bbbdb3f7f19f68af00934cf06d86d169c8",
-    "macos-x86_64" => "ac5e9c2a1cda05f4c50f767c62c85bfc566f99f9418a91333fb53b1bf4b9e2cc",
-    "linux-gnu-arm64" => "7cbefe33dc7c77fda0ce338eccb603596389f48f88540d786d03eab30dbe9b55",
-    "linux-gnu-x86_64" => "d48f753f0d64fad1c5311c1a55019f746cfb83db933ed36b368ab21dd88e0ffc",
+    "macos-arm64" => "e7340235055852a66bd347ab5c53be4e1c2b0fc3e88b634e57900fe8631bbb9d",
+    "macos-x86_64" => "46b25f6d6dc43c20e95adc3db8dea125f10d1427fb9f75cb29dee8cb0bd77431",
+    "linux-gnu-arm64" => "7bd42b284fd5e84f99618b34ad0238b74bc28441342a7cf8583d78e722c8c330",
+    "linux-gnu-x86_64" => "00943a4ca849771ea6c9baf2a1549e3b537ec117398928eb1c12d705af0692b2",
   }.freeze
 
   depends_on "cmake" => :build
