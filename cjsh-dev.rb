@@ -11,6 +11,8 @@ class CjshDev < Formula
   conflicts_with "cjsh", because: "both install `cjsh` binaries"
 
   def install
+    refresh_git_tags
+
     git_hash = begin
       if (buildpath/".git").directory?
         Utils.safe_popen_read("git", "-C", buildpath, "rev-parse", "--short", "HEAD").strip
@@ -36,6 +38,21 @@ class CjshDev < Formula
     system "cmake", "--install", "build"
 
     system "#{bin}/cjsh", "--version"
+  end
+
+  def refresh_git_tags
+    return unless (buildpath/".git").directory?
+
+    # Homebrew configures HEAD clones with `remote.origin.tagOpt=--no-tags`, so
+    # tags pushed after the initial clone are never fetched. cjsh derives its
+    # development version from the newest tag reachable from HEAD, so without
+    # this the version reports whatever tag existed when the cache was created.
+    args = ["-C", buildpath, "fetch", "--tags", "--force"]
+    args << "--unshallow" if (buildpath/".git/shallow").exist?
+    args << "origin"
+    system "git", *args
+  rescue StandardError => e
+    opoo "Could not refresh git tags (#{e.message}); the reported version may be stale"
   end
 
   def caveats
@@ -64,7 +81,9 @@ class CjshDev < Formula
   end
 
   test do
-    assert_match "cjsh", shell_output("#{bin}/cjsh --version 2>&1")
+    version_output = shell_output("#{bin}/cjsh --version 2>&1")
+    assert_match "cjsh", version_output
+    assert_match(/v\d+\.\d+\.\d+/, version_output)
     assert_match "hello", shell_output("#{bin}/cjsh -c 'echo hello'")
   end
 end
